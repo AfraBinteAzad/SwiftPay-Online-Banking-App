@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <link href="stylesheet" rel="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Document</title>
+</head>
+<body class="bg-[#f4f5f7] min-h-screen">
+<div class="max-w-lg mx-auto bg-white rounded-b-xl">
+    <div class="flex justify-between p-6 items-center max-w-lg mx-auto border-b-1 border-gray-300">
+        <div class="flex gap-3">
+            <img src="./assets/Group.png" class="h-[50px]">
+            <div class="flex flex-col">
+                <p  class="font-bold text-xl">$<span id="balance">45000</span></p>
+                <p class="text-gray-500">Available Balance</p>
+            </div>
+        </div>
+        <div><button id="logout" class="btn text-gray-500">
+        <i class="fa-solid fa-arrow-right-from-bracket rotate-180"></i>Log Out    
+        </button></div>
+    </div>
+    <div class="flex flex-col gap-3 p-6 max-w-lg mx-auto">
+    <p class="font-extrabold text-2xl">🔥 Welcome to SwiftPay!</p>
+    <p class="text-gray-500 leading-[1.1]">Enjoy easy and convenient financial services with us.<br> Cashout charge is low and </p>
+    </div>
+    <div class="max-w-lg mx-auto my-5 grid grid-cols-3 grid-rows-2 min-h-[200px] gap-5 p-5">
+        <div id="add-button" class="text-center p-3 border-1 border-gray-200 rounded-[15px] hover:scale-105">
+        <img src="./assets/wallet1.png" class="mx-auto">
+        <p>Add Money</p>
+        </div>
+        <div id="cash-button" class="text-center p-3 border-1 border-gray-200 rounded-[15px] hover:scale-105">
+        <img src="./assets/send1.png" class="mx-auto">
+        <p>Cashout</p>
+        </div>
+        <div id="transfer-button" class="text-center p-3 border-1 border-gray-200 rounded-[15px] hover:scale-105">
+        <img src="./assets/money1.png" class="mx-auto">
+        <p>Transfer Money</p>
+        </div>
+        <div id="bonus-button" class="text-center p-3 border-1 border-gray-200 rounded-[15px] hover:scale-105">
+        <img src="./assets/bonus1.png" class="mx-auto">
+        <p>Get Bonus</p>
+        </div>
+        <div id="bill-button" class="text-center p-3 border-1 border-gray-200 rounded-[15px] hover:scale-105">
+        <img src="./assets/purse1.png" class="mx-auto">
+        <p>Pay Bill</p>
+        </div>
+        <div id="transaction-button" class="text-center p-3 border-1 border-gray-200 rounded-[15px] hover:scale-105">
+        <img src="./assets/transaction1.png" class="mx-auto">
+        <p>Transactions</p>
+        </div>
+    </div>
+</div>
+<div class="max-w-lg mx-auto mt-5" id="add-money" style="display: none;">
+<p class="font-bold mb-3">Add Money</p>
+<form action="" class="max-w-lg mx-auto bg-white rounded-b-xl p-9 rounded-[15px] ">
+<div class="mt-4">
+    <p class="font-semibold mb-3">Select A Bank</p>
+    <fieldset class="fieldset">
+  <select id="bank" class="select w-full bg-[#f4f5f7] rounded-[50px]">
+    <option>Select a Bank</option>
+    <option>Prime Bank</option>
+    <option>Brac Bank</option>
+    <option>Dutch Bangla Bank</option>
+     <option>IFIC Bank</option>
+  </select>
+
+</fieldset>
+</div>
+<div class="mt-4">
+<p class="font-semibold mb-3">Bank Account Number</p>
+<input id="acc" type="text" placeholder="Enter 11 digit account number" class="input w-full bg-[#f4f5f7] rounded-[50px]" />
+</div>
+<div class="mt-4">
+    <p class="font-semibold mb-3">Amount to Add</p>
+    <input id="amount" type="text" placeholder="Add Amount to withdraw" class="input w-full bg-[#f4f5f7] rounded-[50px]" />
+</div>
+<div class="mt-4">
+    <p class="font-semibold mb-3">Pin Number</p>
+    <input id="pin" type="text" placeholder="Enter 4 digit pin number" class="input w-full bg-[#f4f5f7] rounded-[50px]" />
+</div>
+<div class="mt-4">
+   <button class="btn btn-active bg-[#0874F2] rounded-[50px] text-white w-full" id="addmoney">Add Money</button> 
+</div>
+</form>
+</div>
+<div id="cashout" class="max-w-lg mt-5 mx-auto" style="display: none;">
+<p class="font-bold mb-3">Cash Out</p>
+<form action="" class="max-w-lg mx-auto bg-white rounded-b-xl p-9 rounded-[15px] ">
+
+<div class="mt-4">
+<p class="font-semibold mb-3">Agent Number</p>
+<input id="agent" type="text" placeholder="Enter 11 digit number" class="input w-full bg-[#f4f5f7] rounded-[50px]" />
+</div>
+<div class="mt-4">
+    <p class="font-semibold mb-3">Amount</p>
+    <input id="camount" type="text" placeholder="Enter amount to withdraw" class="input w-full bg-[#f4f5f7] rounded-[50px]" />
+</div>
+<div class="mt-4">
+    <p class="font-semibold mb-3">Pin Number</p>
+    <input id="cpin" type="text" placeholder="Enter 4 digit pin number" class="input w-full bg-[#f4f5f7] rounded-[50px]" />
+</div>
+<div class="mt-4">
+   <button class="btn btn-active bg-[#0874F2] rounded-[50px] text-white w-full" id="withdraw">Withdraw Money</button> 
+</div>
+</form>
+</div>
+<div id="transfer" class="max-w-lg mt-5 mx-auto" style="display: none;">
+<p class="font-bold mb-3">Transfer Money</p>
+<form action="" class="max-w-lg mx-auto bg-white rounded-b-xl p-9 rounded-[15px] ">
+
+<div class="mt-4">
+<p class="font-semibold mb-3">User Account Number</p>
+<input id="user" type="text" placeholder="Enter 11 digit number" class="input w-full bg-[#f4f5f7] rounded-[50px]" />
+</div>
+<div class="mt-4">
+    <p class="font-semibold mb-3">Amount</p>
+    <input id="tamount" type="text" placeholder="Enter amount to transfer" class="input w-full bg-[#f4f5f7] rounded-[50px]" />
+</div>
+<div class="mt-4">
+    <p class="font-semibold mb-3">Pin Number</p>
+    <input id="tpin" type="text" placeholder="Enter 4 digit pin number" class="input w-full bg-[#f4f5f7] rounded-[50px]" />
+</div>
+<div class="mt-4">
+   <button class="btn btn-active bg-[#0874F2] rounded-[50px] text-white w-full" id="send">Send Now</button> 
+</div>
+</form>
+</div>
+<div id="bonus" class="max-w-lg mt-5 mx-auto" style="display: none;">
+<p class="font-bold mb-3">Get Bonus</p>
+<form action="" class="max-w-lg mx-auto bg-white rounded-b-xl p-9 rounded-[15px] ">
+
+<div class="mt-4">
+<p class="font-semibold mb-3">Enter Bonus Coupon</p>
+<input id="coupon" type="text" placeholder="Enter your coupon" class="input w-full bg-[#f4f5f7] rounded-[50px]" />
+</div>
+
+<div class="mt-4">
+   <button class="btn btn-active bg-[#0874F2] rounded-[50px] text-white w-full" id="get-bonus">Get Bonus</button> 
+</div>
+</form>
+</div>
+<div class="max-w-lg mx-auto mt-5" id="pay-bill" style="display: none;">
+<p class="font-bold mb-3">Pay Bill</p>
+<form action="" class="max-w-lg mx-auto bg-white rounded-b-xl p-9 rounded-[15px] ">
+<div class="mt-4">
+    <p class="font-semibold mb-3">Select To Pay</p>
+    <fieldset class="fieldset">
+  <select id="pbank" class="select w-full bg-[#f4f5f7] rounded-[50px]">
+    <option>Select a Bank</option>
+    <option>Prime Bank</option>
+    <option>Brac Bank</option>
+    <option>Dutch Bangla Bank</option>
+     <option>IFIC Bank</option>
+  </select>
+
+</fieldset>
+</div>
+<div class="mt-4">
+<p class="font-semibold mb-3">Biller Account Number</p>
+<input id="bacc" type="text" placeholder="Enter account number" class="input w-full bg-[#f4f5f7] rounded-[50px]" />
+</div>
+<div class="mt-4">
+    <p class="font-semibold mb-3">Amount to Pay</p>
+    <input id="bamount" type="text" placeholder="Add Amount to pay" class="input w-full bg-[#f4f5f7] rounded-[50px]" />
+</div>
+<div class="mt-4">
+    <p class="font-semibold mb-3">Pin Number</p>
+    <input id="bpin" type="text" placeholder="Enter 4 digit pin number" class="input w-full bg-[#f4f5f7] rounded-[50px]" />
+</div>
+<div class="mt-4">
+   <button class="btn btn-active bg-[#0874F2] rounded-[50px] text-white w-full" id="pay-now">Pay Now</button> 
+</div>
+</form>
+</div>
+
+<div class="max-w-lg mt-5 mx-auto" id="history" style="display: none;">
+<div class="flex justify-between mt-6 mb-5">
+<p class="font-bold mb-3">Transaction History</p>
+<p class="text-gray-500 text-s">View All</p>
+</div>
+<div class="max-w-lg mx-auto bg-white rounded-[15px] flex justify-between items-center shadow-md p-5 mb-5 hover:scale-105">
+    <div class="flex justify-center items-center gap-3">
+        <div class="bg-[#f4f5f7] w-10 h-10 flex justify-center items-center rounded-full">
+          <img src="./assets/wallet1.png">
+        </div>
+        <div>
+        <p>Electricity Bill</p>
+        <p class="text-gray-500 text-xs">Today 01:44 AM</p>
+        </div>
+    </div>
+    <div><p>⋮</p></div>
+</div>
+<div class="max-w-lg mx-auto bg-white rounded-[15px] flex justify-between shadow-md items-center p-5 mb-5 hover:scale-105">
+    <div class="flex justify-center items-center gap-3">
+        <div class="bg-[#f4f5f7] w-10 h-10 flex justify-center items-center rounded-full">
+          <img src="./assets/wallet1.png">
+        </div>
+        <div>
+        <p>Bank Deposit</p>
+        <p class="text-gray-500 text-xs">Today 01:44 AM</p>
+        </div>
+    </div>
+    <div><p>⋮</p></div>
+    
+</div>
+<div class="max-w-lg mx-auto bg-white rounded-[15px] flex justify-between shadow-md items-center p-5 mb-5 hover:scale-105">
+    <div class="flex justify-center items-center gap-3">
+        <div class="bg-[#f4f5f7] w-10 h-10 flex justify-center items-center rounded-full">
+          <img src="./assets/wallet1.png">
+        </div>
+        <div>
+        <p>Mobile Recharge</p>
+        <p class="text-gray-500 text-xs">Today 01:44 AM</p>
+        </div>
+    </div>
+    <div><p>⋮</p></div>
+    
+</div>
+<div class="max-w-lg mx-auto bg-white rounded-[15px] flex justify-between shadow-md items-center p-5 mb-5 hover:scale-105">
+    <div class="flex justify-center items-center gap-3">
+        <div class="bg-[#f4f5f7] w-10 h-10 flex justify-center items-center rounded-full">
+          <img src="./assets/wallet1.png">
+        </div>
+        <div>
+        <p>Gas Bill</p>
+        <p class="text-gray-500 text-xs">Today 01:44 AM</p>
+        </div>
+    </div>
+    <div><p>⋮</p></div>
+    
+</div>
+</div>
+<script src="./main.js"></script>
+</body>
+</html>
