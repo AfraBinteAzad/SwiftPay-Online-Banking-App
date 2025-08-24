@@ -1,3 +1,27 @@
+const buttons = [
+  "add-button",
+  "cash-button",
+  "transfer-button",
+  "bonus-button",
+  "bill-button",
+  "transaction-button"
+];
+
+
+function resetButtonStyles() {
+  buttons.forEach(id => {
+    const btn = document.getElementById(id);
+    btn.style.border = "none";
+    btn.style.backgroundColor = "transparent";
+    btn.style.borderRadius = "0";
+  });
+}
+
+
+
+
+
+
 document.getElementById("add-button")
 .addEventListener("click", function() {
     document.getElementById("add-money").style.display='block'
@@ -6,11 +30,13 @@ document.getElementById("add-button")
     document.getElementById("bonus").style.display='none'
     document.getElementById("pay-bill").style.display='none'
     document.getElementById("history").style.display='none'
+
+    resetButtonStyles()
     const btn = document.getElementById("add-button");
     btn.style.border = "2px solid #3b82f6";     
     btn.style.backgroundColor = "#dbeafe";      
     btn.style.borderRadius = "8px";
-     document.getElementById("addmoney").
+    document.getElementById("addmoney").
 addEventListener("click", function(e){
  e.preventDefault()
 const bank=document.getElementById("bank").value.trim(); 
@@ -47,6 +73,7 @@ document.getElementById("cash-button").addEventListener("click",function(){
     document.getElementById("bonus").style.display='none'
     document.getElementById("pay-bill").style.display='none'
     document.getElementById("history").style.display='none'
+    resetButtonStyles()
     const btn = document.getElementById("cash-button");
     btn.style.border = "2px solid #3b82f6";     
     btn.style.backgroundColor = "#dbeafe";      
@@ -93,6 +120,7 @@ document.getElementById("transfer-button").addEventListener("click",function(){
     document.getElementById("bonus").style.display='none'
     document.getElementById("pay-bill").style.display='none'
     document.getElementById("history").style.display='none'
+    resetButtonStyles()
     const btn = document.getElementById("transfer-button");
     btn.style.border = "2px solid #3b82f6";     
     btn.style.backgroundColor = "#dbeafe";      
@@ -139,6 +167,7 @@ document.getElementById("bonus-button").addEventListener("click",function(){
     document.getElementById("transfer").style.display='none'
     document.getElementById("pay-bill").style.display='none'
     document.getElementById("history").style.display='none'
+    resetButtonStyles()
     const btn = document.getElementById("bonus-button");
     btn.style.border = "2px solid #3b82f6";     
     btn.style.backgroundColor = "#dbeafe";      
@@ -165,6 +194,7 @@ document.getElementById("bill-button").addEventListener("click",function(){
     document.getElementById("transfer").style.display='none'
     document.getElementById("bonus").style.display='none'
     document.getElementById("history").style.display='none'
+    resetButtonStyles()
     const btn = document.getElementById("bill-button");
     btn.style.border = "2px solid #3b82f6";     
     btn.style.backgroundColor = "#dbeafe";      
@@ -212,6 +242,7 @@ document.getElementById("transaction-button").addEventListener("click",function(
     document.getElementById("transfer").style.display='none'
     document.getElementById("bonus").style.display='none'
     document.getElementById("pay-bill").style.display='none'
+    resetButtonStyles()
     const btn = document.getElementById("transaction-button");
     btn.style.border = "2px solid #3b82f6";     
     btn.style.backgroundColor = "#dbeafe";      
